@@ -87,23 +87,11 @@ Datalog is a declarative language: facts plus rules derive new facts. Mangle
 adds structured constants, type bounds, aggregation, function calls, temporal
 reasoning, and provenance.
 
-Start with:
+1. [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
+2. [Examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+3. [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
 
-- [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
-- [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
-- [Basic types and syntax](https://mangle.readthedocs.io/en/latest/basictypes.html)
-- [Constructed types](https://mangle.readthedocs.io/en/latest/constructedtypes.html)
-- [Declarations and bounds](https://mangle.readthedocs.io/en/latest/declarations.html)
-- [Aggregation](https://mangle.readthedocs.io/en/latest/aggregation.html)
-- [Temporal reasoning](https://mangle.readthedocs.io/en/latest/temporal.html)
-- [Provenance](https://mangle.readthedocs.io/en/latest/provenance.html)
-- [Upstream Go examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
-- [Google Mangle repository](https://github.com/google/mangle)
-
-The repository also contains local copies in
-[`readthedocs/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/readthedocs)
-and
-[`examples/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/examples).
+Local copies of the docs and examples are in the repository.
 
 ## Common entry points
 

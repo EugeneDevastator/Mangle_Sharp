@@ -53,21 +53,11 @@ you state facts and rules, and the engine derives new facts. Mangle extends
 Datalog with structured values, type bounds and inference, aggregation,
 function calls, temporal reasoning, and provenance.
 
-- [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
-- [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
-- [Basic types and syntax](https://mangle.readthedocs.io/en/latest/basictypes.html)
-- [Constructed types: lists, maps, structs](https://mangle.readthedocs.io/en/latest/constructedtypes.html)
-- [Type expressions](https://mangle.readthedocs.io/en/latest/typeexpressions.html)
-- [Declarations and bounds](https://mangle.readthedocs.io/en/latest/declarations.html)
-- [Aggregation](https://mangle.readthedocs.io/en/latest/aggregation.html)
-- [Temporal reasoning](https://mangle.readthedocs.io/en/latest/temporal.html)
-- [Provenance](https://mangle.readthedocs.io/en/latest/provenance.html)
-- [Upstream Go examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
-- [Google Mangle repository](https://github.com/google/mangle)
+1. [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
+2. [Examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+3. [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
 
-The repository carries local copies of the upstream language docs and examples:
-[`readthedocs/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/readthedocs)
-and [`examples/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/examples).
+The repository also carries local copies in `readthedocs/` and `examples/`.
 
 ## Quick start
 

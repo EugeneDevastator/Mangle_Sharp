@@ -16,18 +16,11 @@ The snapshot describes:
 
 If you or an agent need background before using the API:
 
-- [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
-- [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
-- [Basic types and syntax](https://mangle.readthedocs.io/en/latest/basictypes.html)
-- [Constructed types](https://mangle.readthedocs.io/en/latest/constructedtypes.html)
-- [Declarations and bounds](https://mangle.readthedocs.io/en/latest/declarations.html)
-- [Aggregation](https://mangle.readthedocs.io/en/latest/aggregation.html)
-- [Temporal reasoning](https://mangle.readthedocs.io/en/latest/temporal.html)
-- [Provenance](https://mangle.readthedocs.io/en/latest/provenance.html)
-- [Upstream Go examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+1. [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
+2. [Examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+3. [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
 
-Local copies live in
-[`readthedocs/`](../readthedocs/) and [`examples/`](../examples/).
+Local copies of the docs and examples are in `readthedocs/` and `examples/`.
 
 ## Files
 
