@@ -1,0 +1,28 @@
+# Mangle for .NET
+
+> Unofficial C# 15 / .NET 11 port of Google's Mangle Datalog engine, with structured constants, type bounds, aggregation, temporal reasoning, provenance, and Native AOT support. Published on NuGet as `Mangle.Datalog`.
+
+## Agent documentation
+
+- [AI documentation](ai/README.md): frozen consumer guide for coding agents.
+- [Skill](ai/skills/mangle-datalog/SKILL.md): install and usage instructions for OpenCode and other agents.
+- [Capability manifest](ai/manifest.json): machine-readable packages, entry points, and pitfalls.
+
+## Packages
+
+- [Mangle.Datalog](https://www.nuget.org/packages/Mangle.Datalog): core parser, analyzer, engine, fact stores, provenance, JSON, and zstd support.
+- [Mangle.Datalog.Toml](https://www.nuget.org/packages/Mangle.Datalog.Toml): optional TOML adapter.
+- [Mangle.Datalog.Protobuf](https://www.nuget.org/packages/Mangle.Datalog.Protobuf): optional protobuf adapter.
+
+## Human documentation
+
+- [README](README.md)
+- [C# API guide](readthedocs/csharp-api.md)
+- [Installing](readthedocs/installing.md)
+- [Examples](examples/)
+
+## Source
+
+- [GitHub repository](https://github.com/EugeneDevastator/Mangle_Sharp)
+- [Issues](https://github.com/EugeneDevastator/Mangle_Sharp/issues)
+- [Releases](https://github.com/EugeneDevastator/Mangle_Sharp/releases)

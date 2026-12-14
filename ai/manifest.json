@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "name": "Mangle.Datalog",
+  "version": "1.0.0",
+  "status": "frozen",
+  "frozenAt": "2026-12-14",
+  "targetFramework": "net11.0",
+  "language": "C# 15",
+  "repository": "https://github.com/EugeneDevastator/Mangle_Sharp",
+  "skill": "ai/skills/mangle-datalog/SKILL.md",
+  "llms": "llms.txt",
+  "aiReadme": "ai/README.md",
+  "docs": {
+    "readme": "README.md",
+    "api": "readthedocs/csharp-api.md",
+    "examples": "examples/"
+  },
+  "packages": [
+    {
+      "id": "Mangle.Datalog",
+      "version": "1.0.0",
+      "description": "Core parser, analyzer, engine, fact stores, provenance, JSON, and zstd support.",
+      "dependencies": [
+        "Antlr4.Runtime.Standard 4.13.1",
+        "ZstdSharp.Port 0.9.1"
+      ]
+    },
+    {
+      "id": "Mangle.Datalog.Toml",
+      "version": "1.0.0",
+      "description": "Optional TOML-to-Mangle-struct adapter.",
+      "dependencies": [
+        "Mangle.Datalog 1.0.0",
+        "Tommy 3.1.2"
+      ]
+    },
+    {
+      "id": "Mangle.Datalog.Protobuf",
+      "version": "1.0.0",
+      "description": "Optional protocol-buffer-to-Mangle-struct adapter.",
+      "dependencies": [
+        "Mangle.Datalog 1.0.0",
+        "Google.Protobuf 3.37.0"
+      ]
+    }
+  ],
+  "capabilities": [
+    {
+      "id": "parse-program",
+      "entryPoint": "Mangle.Parse.Parser.Unit",
+      "description": "Parse a Mangle program into a SourceUnit."
+    },
+    {
+      "id": "parse-atom",
+      "entryPoint": "Mangle.Parse.Parser.ParseAtom",
+      "description": "Parse a single goal or fact atom."
+    },
+    {
+      "id": "analyze-program",
+      "entryPoint": "Mangle.Analysis.Analyzer.AnalyzeOneUnit",
+      "description": "Validate a SourceUnit and produce ProgramInfo."
+    },
+    {
+      "id": "evaluate-program",
+      "entryPoint": "Mangle.Engine.Engine.EvalProgram",
+      "description": "Evaluate a ProgramInfo into a fact store."
+    },
+    {
+      "id": "query-facts",
+      "entryPoint": "Mangle.Factstore.SimpleInMemoryStore.GetFacts",
+      "description": "Query facts matching an atom pattern."
+    },
+    {
+      "id": "convert-json",
+      "entryPoint": "Mangle.Json2Struct.Json2Struct.JsonToStruct",
+      "description": "Convert JSON to a Mangle struct constant."
+    },
+    {
+      "id": "convert-toml",
+      "entryPoint": "Mangle.Toml2Struct.Toml2Struct.TomlToStruct",
+      "package": "Mangle.Datalog.Toml",
+      "description": "Convert TOML to a Mangle struct constant."
+    },
+    {
+      "id": "convert-protobuf",
+      "entryPoint": "Mangle.Proto2Struct.Proto2Struct.ProtoToStruct",
+      "package": "Mangle.Datalog.Protobuf",
+      "description": "Convert a Google.Protobuf IMessage to a Mangle struct constant."
+    },
+    {
+      "id": "provenance",
+      "entryPoint": "Mangle.Provenance.Provenance",
+      "description": "Post-hoc proof search and engine-recorded proofs."
+    },
+    {
+      "id": "simplecolumn",
+      "entryPoint": "Mangle.Factstore.SimpleColumnStore",
+      "description": "Read and write raw, gzip, and zstd SimpleColumn fact files."
+    },
+    {
+      "id": "interpreter",
+      "entryPoint": "Mangle.Interpreter.Interpreter",
+      "description": "Interactive define/load/query/pop interpreter."
+    }
+  ],
+  "pitfalls": [
+    "The package requires net11.0. A .NET 10 SDK cannot build or consume it.",
+    "The TOML namespace Mangle.Toml2Struct and type Toml2Struct share a name; alias one of them.",
+    "Protobuf is the only reflection-based adapter. For Native AOT, keep message types statically referenced and check trim warnings.",
+    "JSON numbers convert to Mangle float64 constants.",
+    "TOML local date-time and local date values are interpreted as UTC; a bare local time maps to 1970-01-01 UTC.",
+    "JSON and zstd support are in the core package; TOML and Protobuf are optional packages.",
+    "Compressed SimpleColumn files use the managed ZstdSharp.Port implementation; there is no native libzstd dependency."
+  ]
+}
