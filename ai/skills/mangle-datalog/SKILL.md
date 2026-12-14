@@ -7,7 +7,7 @@ compatibility: net11.0
 
 # Mangle Datalog
 
-Frozen consumer guide for `Mangle.Datalog` 1.0.0. This is a library for
+Consumer guide for `Mangle.Datalog` 1.0.0. This is a library for
 Datalog-style deductive queries in C# on .NET 11.
 
 Read the machine-readable index at

@@ -2,7 +2,7 @@
 
 This directory is for **coding agents**, not for the NuGet package.
 
-It contains a small, frozen consumer guide for using `Mangle.Datalog` in another
+It contains a small, versioned consumer guide for using `Mangle.Datalog` in another
 project. Nothing here is compiled, packed, or shipped in any NuGet package. The
 package contents, dependencies, and version are unaffected by this directory.
 
@@ -41,8 +41,10 @@ To use it from another project, either:
 }
 ```
 
-## Frozen snapshot
+## Versioned snapshot
 
-This documentation is intentionally frozen at `1.0.0`. If NuGet.org shows a
-newer package version, verify the API and requirements against that version
-before relying on these notes.
+This documentation is a versioned snapshot for `1.0.0`, not a freeze on the
+repository. It can be corrected or improved in later commits. When the package
+API or requirements change, update the manifest and skill together. If
+NuGet.org shows a newer package version, verify the API and requirements against
+that version before relying on these notes.

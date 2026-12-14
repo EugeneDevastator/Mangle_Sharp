@@ -4,7 +4,7 @@
 
 ## Agent documentation
 
-- [AI documentation](ai/README.md): frozen consumer guide for coding agents.
+- [AI documentation](ai/README.md): versioned consumer guide for coding agents.
 - [Skill](ai/skills/mangle-datalog/SKILL.md): install and usage instructions for OpenCode and other agents.
 - [Capability manifest](ai/manifest.json): machine-readable packages, entry points, and pitfalls.
 

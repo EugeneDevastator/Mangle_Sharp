@@ -39,7 +39,7 @@ adapters are separate so the core stays free of protobuf reflection.
 ## AI / agent documentation
 
 The [`ai/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/ai)
-directory contains a small, frozen consumer guide for coding agents. It is not
+directory contains a small, versioned consumer guide for coding agents. It is not
 compiled, packed, or shipped in any NuGet package.
 
 - [Agent skill](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/ai/skills/mangle-datalog/SKILL.md)
