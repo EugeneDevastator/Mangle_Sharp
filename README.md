@@ -19,6 +19,16 @@ no protobuf or reflection dependency:
 dotnet add package Mangle.Datalog.Protobuf
 ```
 
+Optional TOML interop is also a separate package:
+
+```powershell
+dotnet add package Mangle.Datalog.Toml
+```
+
+JSON conversion and zstd compression support are part of the core package;
+they need no additional dependencies beyond the base class library and the
+managed zstd port.
+
 ## Language and framework
 
 The project targets **.NET 11** (`net11.0`) with **C# 15** (`LangVersion=15`,
@@ -53,6 +63,7 @@ src/Mangle/
   Json2Struct/  JSON to Mangle struct conversion
   Provenance/   Proof DAGs, derivation recorder, print/emit helpers
 src/Mangle.Protobuf/  Protocol buffer interop (separate NuGet package)
+src/Mangle.Toml/      TOML interop (separate NuGet package)
 src/Mangle.Cli.Mg/      mg interactive shell
 src/Mangle.Cli.ScInfo/  scinfo console tool
 src/Mangle.Cli.MgWhy/   mgwhy console tool
@@ -95,6 +106,7 @@ Ported and covered by tests:
 - Interpreter: interactive define/load/query/pop with checkpoints.
 - SimpleColumn: read/write of the columnar fact file format, raw, gzip, and zstd.
 - JSON to Mangle struct conversion.
+- TOML to Mangle struct conversion in the optional `Mangle.Datalog.Toml` package.
 - Protocol buffer conversion in the optional `Mangle.Datalog.Protobuf` package.
 - Provenance: post-hoc proof search, engine-recorded proofs (including
   let/do transforms and aggregation), stable content-addressed proof IDs,
@@ -105,7 +117,8 @@ Ported and covered by tests:
   reference repository, plus an example smoke-test suite.
 
 All non-test Go sources have a C# counterpart, and every upstream Go test file
-has been ported to xUnit: **755 tests, 0 failed, 0 skipped**.
+has been ported to xUnit. The suite currently runs **761 tests, 0 failed,
+0 skipped**, including the JSON and TOML adapter tests.
 
 Not ported:
 
@@ -119,8 +132,9 @@ Not ported:
 - Hash values, constant formatting, duration formatting, and escaped string
   output match the Go implementation; the upstream hash and formatting tests
   pass against the same expected values.
-- The core port uses `ZstdSharp.Port` for zstd. It has no reflection-based code
-  paths; protocol buffer reflection lives only in `Mangle.Datalog.Protobuf`.
+- The core port uses `ZstdSharp.Port` for zstd. The core and the JSON/TOML
+  adapters have no reflection-based code paths; protocol buffer reflection
+  lives only in `Mangle.Datalog.Protobuf`.
 - .NET strings cannot hold invalid UTF-8, so Go's "invalid UTF-8" error maps to
   rejecting unpaired UTF-16 surrogates in `Serde.Escape`/`Unescape`.
 - Byte-string literals store one byte per Latin-1 character, preserving the Go
@@ -147,13 +161,17 @@ dotnet test tests/Mangle.Tests/Mangle.Tests.csproj
 
 ```powershell
 dotnet pack src/Mangle/Mangle.csproj -c Release -o artifacts
+dotnet pack src/Mangle.Protobuf/Mangle.Protobuf.csproj -c Release -o artifacts
+dotnet pack src/Mangle.Toml/Mangle.Toml.csproj -c Release -o artifacts
 ```
 
-This produces `Mangle.Datalog.<version>.nupkg` and
-`Mangle.Datalog.Protobuf.<version>.nupkg`, each with a symbol package
+This produces `Mangle.Datalog.<version>.nupkg`,
+`Mangle.Datalog.Protobuf.<version>.nupkg`, and
+`Mangle.Datalog.Toml.<version>.nupkg`, each with a symbol package
 (`.snupkg`), README, license, and XML docs. The core package declares
 Antlr4.Runtime.Standard and ZstdSharp.Port; the protobuf package additionally
-declares Google.Protobuf and depends on `Mangle.Datalog`.
+declares Google.Protobuf; the TOML package declares Tommy. Both adapters depend
+on `Mangle.Datalog`.
 
 GitHub Actions workflows:
 

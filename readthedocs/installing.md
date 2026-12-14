@@ -12,6 +12,13 @@
 dotnet add package Mangle.Datalog
 ```
 
+Optional adapters:
+
+```powershell
+dotnet add package Mangle.Datalog.Protobuf
+dotnet add package Mangle.Datalog.Toml
+```
+
 ## Building from source
 
 ```powershell

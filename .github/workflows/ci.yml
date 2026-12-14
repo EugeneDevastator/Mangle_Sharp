@@ -40,6 +40,7 @@ jobs:
         run: |
           dotnet pack src/Mangle/Mangle.csproj -c Release --no-build -o artifacts
           dotnet pack src/Mangle.Protobuf/Mangle.Protobuf.csproj -c Release --no-build -o artifacts
+          dotnet pack src/Mangle.Toml/Mangle.Toml.csproj -c Release --no-build -o artifacts
 
       - name: Upload test results
         if: always()

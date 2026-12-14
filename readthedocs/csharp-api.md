@@ -16,6 +16,14 @@ reflection dependency:
 dotnet add package Mangle.Datalog.Protobuf
 ```
 
+TOML interop is also optional:
+
+```powershell
+dotnet add package Mangle.Datalog.Toml
+```
+
+JSON conversion and zstd-compressed fact stores ship in the core package.
+
 C# 15 union types are used for closed alternative sets. For example,
 `Interpreter.QueryFacts` returns `List<Ast.QueryFact>`, where
 `QueryFact` is `union QueryFact(Atom, TemporalAtom)`:
@@ -62,6 +70,32 @@ Go's structs become C# classes; value types such as `Variable`,
 Go's `(value, error)` returns become either the value plus a thrown
 `MangleException`, or a `Try...` method for lookups (`TryName`,
 `TryStringValue`, and so on).
+
+## Structured-data conversion
+
+JSON is in the core package:
+
+```csharp
+using Mangle.Json2Struct;
+
+Constant term = Json2Struct.JsonToStruct("""{"a": 1, "b": [true, "x"]}""");
+```
+
+TOML requires the optional adapter package:
+
+```csharp
+using Mangle.Toml2Struct;
+
+Constant term = Toml2Struct.TomlToStruct("""
+    title = "My App"
+    [database]
+    host = "localhost"
+    """);
+```
+
+TOML tables become structs, arrays become lists, and local dates/times are
+interpreted as UTC. Keys with characters outside Mangle's name set are
+percent-encoded.
 
 ## Fact stores
 

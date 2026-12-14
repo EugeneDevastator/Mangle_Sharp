@@ -55,6 +55,8 @@ jobs:
             -p:Version=${{ steps.version.outputs.version }} -o artifacts
           dotnet pack src/Mangle.Protobuf/Mangle.Protobuf.csproj -c Release --no-build \
             -p:Version=${{ steps.version.outputs.version }} -o artifacts
+          dotnet pack src/Mangle.Toml/Mangle.Toml.csproj -c Release --no-build \
+            -p:Version=${{ steps.version.outputs.version }} -o artifacts
 
       - name: Push to NuGet.org
         env:
