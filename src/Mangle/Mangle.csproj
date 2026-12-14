@@ -7,15 +7,18 @@
     <!-- NuGet package metadata -->
     <PackageId>Mangle.Datalog</PackageId>
     <Version>1.0.0</Version>
-    <Authors>DaveAstator</Authors>
+    <Authors>Eugene Bolshakov</Authors>
+    <Copyright>Copyright (c) Eugene Bolshakov 2026</Copyright>
     <Description>Mangle Datalog for .NET: a deductive database and logic programming library with structured values, type bounds, aggregation, temporal reasoning, and provenance. C# 15 port of the Mangle reference implementation. Native AOT compatible.</Description>
     <PackageTags>datalog;mangle;deductive-database;logic-programming;provenance;temporal</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/DaveAstator/Mangle_Sharp</RepositoryUrl>
+    <RepositoryUrl>https://github.com/EugeneDevastator/Mangle_Sharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/DaveAstator/Mangle_Sharp</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/EugeneDevastator/Mangle_Sharp</PackageProjectUrl>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageIcon>icon128.png</PackageIcon>
+    <PackageReleaseNotes>Initial stable release.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <IsAotCompatible>true</IsAotCompatible>
     <IncludeSymbols>true</IncludeSymbols>
@@ -32,6 +35,7 @@
     <None Include="..\..\README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon128.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

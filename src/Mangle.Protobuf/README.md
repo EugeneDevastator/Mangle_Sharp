@@ -1,4 +1,4 @@
-# Mangle.Datalog.Protobuf (preview)
+# Mangle.Datalog.Protobuf
 
 Optional protocol buffer interoperability for `Mangle.Datalog`.
 

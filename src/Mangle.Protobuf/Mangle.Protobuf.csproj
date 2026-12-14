@@ -4,15 +4,18 @@
     <TargetFramework>net11.0</TargetFramework>
     <PackageId>Mangle.Datalog.Protobuf</PackageId>
     <Version>1.0.0</Version>
-    <Authors>DaveAstator</Authors>
+    <Authors>Eugene Bolshakov</Authors>
+    <Copyright>Copyright (c) Eugene Bolshakov 2026</Copyright>
     <Description>Protocol buffer interoperability for Mangle.Datalog: convert Google.Protobuf messages to Mangle structs.</Description>
     <PackageTags>mangle;datalog;protobuf;interop</PackageTags>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryUrl>https://github.com/DaveAstator/Mangle_Sharp</RepositoryUrl>
+    <RepositoryUrl>https://github.com/EugeneDevastator/Mangle_Sharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageProjectUrl>https://github.com/DaveAstator/Mangle_Sharp</PackageProjectUrl>
+    <PackageProjectUrl>https://github.com/EugeneDevastator/Mangle_Sharp</PackageProjectUrl>
     <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageIcon>icon128.png</PackageIcon>
+    <PackageReleaseNotes>Initial stable release of the optional protocol buffer adapter.</PackageReleaseNotes>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
     <IncludeSymbols>true</IncludeSymbols>
@@ -30,6 +33,7 @@
     <None Include="README.md" Pack="true" PackagePath="\" />
     <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="..\..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\icon128.png" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

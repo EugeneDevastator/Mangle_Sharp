@@ -1,4 +1,4 @@
-# Mangle.Datalog.Toml (preview)
+# Mangle.Datalog.Toml
 
 Optional TOML interoperability for `Mangle.Datalog`.
 

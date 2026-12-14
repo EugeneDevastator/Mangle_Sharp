@@ -179,8 +179,11 @@ GitHub Actions workflows:
   and pull request.
 - `.github/workflows/publish.yml` — publishes to NuGet.org on a `v*` tag (for
   example `v1.0.1`) or via manual dispatch with a version. It also attaches the
-  packages to a GitHub release. Configure the repository secret
-  **`NUGET_API_KEY`** with a nuget.org API key before publishing.
+  packages to a GitHub release. Publishing uses NuGet.org trusted publishing
+  (OIDC), so configure a trusted publishing policy for this repository with
+  workflow file `publish.yml` and environment `production`, and add the
+  repository secret **`NUGET_USER`** containing your nuget.org profile name
+  (not your email address).
 
 ## Regenerating the parser
 
