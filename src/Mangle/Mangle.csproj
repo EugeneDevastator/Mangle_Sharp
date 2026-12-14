@@ -25,7 +25,6 @@
 
   <ItemGroup>
     <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
-    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
     <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
   </ItemGroup>
 

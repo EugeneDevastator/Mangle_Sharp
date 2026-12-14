@@ -37,7 +37,9 @@ jobs:
           --logger "trx;LogFileName=test-results.trx"
 
       - name: Pack (verification, not published)
-        run: dotnet pack src/Mangle/Mangle.csproj -c Release --no-build -o artifacts
+        run: |
+          dotnet pack src/Mangle/Mangle.csproj -c Release --no-build -o artifacts
+          dotnet pack src/Mangle.Protobuf/Mangle.Protobuf.csproj -c Release --no-build -o artifacts
 
       - name: Upload test results
         if: always()

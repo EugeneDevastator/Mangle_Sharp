@@ -50,11 +50,11 @@ jobs:
         run: dotnet test tests/Mangle.Tests/Mangle.Tests.csproj -c Release --no-build
 
       - name: Pack
-        run: >-
-          dotnet pack src/Mangle/Mangle.csproj
-          -c Release --no-build
-          -p:Version=${{ steps.version.outputs.version }}
-          -o artifacts
+        run: |
+          dotnet pack src/Mangle/Mangle.csproj -c Release --no-build \
+            -p:Version=${{ steps.version.outputs.version }} -o artifacts
+          dotnet pack src/Mangle.Protobuf/Mangle.Protobuf.csproj -c Release --no-build \
+            -p:Version=${{ steps.version.outputs.version }} -o artifacts
 
       - name: Push to NuGet.org
         env:

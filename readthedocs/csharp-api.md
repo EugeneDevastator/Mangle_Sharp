@@ -9,6 +9,13 @@ dotnet add package Mangle.Datalog
 The port keeps the Go package structure as C# namespaces. This page maps the
 most common concepts; the XML documentation on the types is the reference.
 
+Protocol buffer interop is packaged separately so the core has no protobuf or
+reflection dependency:
+
+```powershell
+dotnet add package Mangle.Datalog.Protobuf
+```
+
 C# 15 union types are used for closed alternative sets. For example,
 `Interpreter.QueryFacts` returns `List<Ast.QueryFact>`, where
 `QueryFact` is `union QueryFact(Atom, TemporalAtom)`:

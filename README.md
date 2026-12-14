@@ -12,6 +12,13 @@ dotnet add package Mangle.Datalog
 
 The package targets .NET 11 and is published as **Mangle.Datalog** on NuGet.org.
 
+Optional protocol buffer interop is a separate package, so the core library has
+no protobuf or reflection dependency:
+
+```powershell
+dotnet add package Mangle.Datalog.Protobuf
+```
+
 ## Language and framework
 
 The project targets **.NET 11** (`net11.0`) with **C# 15** (`LangVersion=15`,
@@ -44,8 +51,8 @@ src/Mangle/
   Engine/       Semi-naive and naive bottom-up evaluation, top-down queries,
                 premise reordering
   Json2Struct/  JSON to Mangle struct conversion
-  Proto2Struct/ Protocol buffer to Mangle struct conversion
   Provenance/   Proof DAGs, derivation recorder, print/emit helpers
+src/Mangle.Protobuf/  Protocol buffer interop (separate NuGet package)
 src/Mangle.Cli.Mg/      mg interactive shell
 src/Mangle.Cli.ScInfo/  scinfo console tool
 src/Mangle.Cli.MgWhy/   mgwhy console tool
@@ -87,7 +94,8 @@ Ported and covered by tests:
   reported premise orders.
 - Interpreter: interactive define/load/query/pop with checkpoints.
 - SimpleColumn: read/write of the columnar fact file format, raw, gzip, and zstd.
-- JSON and protocol-buffer to Mangle struct conversion.
+- JSON to Mangle struct conversion.
+- Protocol buffer conversion in the optional `Mangle.Datalog.Protobuf` package.
 - Provenance: post-hoc proof search, engine-recorded proofs (including
   let/do transforms and aggregation), stable content-addressed proof IDs,
   proof printing, and emission of the provenance fact schema.
@@ -111,8 +119,8 @@ Not ported:
 - Hash values, constant formatting, duration formatting, and escaped string
   output match the Go implementation; the upstream hash and formatting tests
   pass against the same expected values.
-- The port uses `ZstdSharp.Port` for zstd and `Google.Protobuf` for protobuf
-  reflection.
+- The core port uses `ZstdSharp.Port` for zstd. It has no reflection-based code
+  paths; protocol buffer reflection lives only in `Mangle.Datalog.Protobuf`.
 - .NET strings cannot hold invalid UTF-8, so Go's "invalid UTF-8" error maps to
   rejecting unpaired UTF-16 surrogates in `Serde.Escape`/`Unescape`.
 - Byte-string literals store one byte per Latin-1 character, preserving the Go
@@ -141,9 +149,11 @@ dotnet test tests/Mangle.Tests/Mangle.Tests.csproj
 dotnet pack src/Mangle/Mangle.csproj -c Release -o artifacts
 ```
 
-This produces `Mangle.Datalog.<version>.nupkg` and a symbol package
-(`Mangle.Datalog.<version>.snupkg`) with the README, license, XML docs, and the
-Antlr/Google.Protobuf/ZstdSharp dependencies declared.
+This produces `Mangle.Datalog.<version>.nupkg` and
+`Mangle.Datalog.Protobuf.<version>.nupkg`, each with a symbol package
+(`.snupkg`), README, license, and XML docs. The core package declares
+Antlr4.Runtime.Standard and ZstdSharp.Port; the protobuf package additionally
+declares Google.Protobuf and depends on `Mangle.Datalog`.
 
 GitHub Actions workflows:
 
