@@ -1,56 +1,105 @@
+<p align="center">
+  <img src="icon128.png" width="96" height="96" alt="Mangle for .NET" />
+</p>
+
 # Mangle for .NET
 
-A C# 15 port of [Mangle](https://codeberg.org/TauCeti/mangle-go), Google's Datalog
-extension for deductive database programming. The reference implementation is
-the Go repository in `../mangle_GO`.
+[![CI](https://github.com/EugeneDevastator/Mangle_Sharp/actions/workflows/ci.yml/badge.svg)](https://github.com/EugeneDevastator/Mangle_Sharp/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/Mangle.Datalog.svg)](https://www.nuget.org/packages/Mangle.Datalog)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-## Install
+A C# 15 / .NET 11 port of [Google's Mangle](https://codeberg.org/TauCeti/mangle-go),
+a Datalog extension for deductive database programming.
+
+Mangle combines Datalog rules with structured constants, type bounds,
+aggregation, temporal reasoning, and provenance. This repository contains the
+.NET library, the `mg`/`scinfo`/`mgwhy` console tools, the ported Go test suite,
+and the original language examples.
+
+- Repository: https://github.com/EugeneDevastator/Mangle_Sharp
+- Issues: https://github.com/EugeneDevastator/Mangle_Sharp/issues
+- NuGet: https://www.nuget.org/packages/Mangle.Datalog
+- Releases: https://github.com/EugeneDevastator/Mangle_Sharp/releases
+
+## Packages
+
+| Package | Description |
+|---|---|
+| [`Mangle.Datalog`](https://www.nuget.org/packages/Mangle.Datalog) | Core parser, analyzer, fact stores, engine, provenance, JSON, and zstd support |
+| [`Mangle.Datalog.Toml`](https://www.nuget.org/packages/Mangle.Datalog.Toml) | Optional TOML-to-struct adapter |
+| [`Mangle.Datalog.Protobuf`](https://www.nuget.org/packages/Mangle.Datalog.Protobuf) | Optional protocol-buffer-to-struct adapter |
 
 ```powershell
 dotnet add package Mangle.Datalog
 ```
 
-The package targets .NET 11 and is published as **Mangle.Datalog** on NuGet.org.
+JSON and zstd support are included in the core package. The TOML and protobuf
+adapters are separate so the core stays free of protobuf reflection.
 
-Optional protocol buffer interop is a separate package, so the core library has
-no protobuf or reflection dependency:
+## Quick start
 
-```powershell
-dotnet add package Mangle.Datalog.Protobuf
+```csharp
+using Mangle.Analysis;
+using Mangle.Engine;
+using Mangle.Factstore;
+using Mangle.Parse;
+
+var unit = Parser.Unit("""
+    edge(/a, /b).
+    edge(/b, /c).
+    edge(/c, /d).
+    path(X, Y) :- edge(X, Y).
+    path(X, Z) :- edge(X, Y), path(Y, Z).
+    """);
+
+var info = Analyzer.AnalyzeOneUnit(unit);
+var store = new SimpleInMemoryStore();
+Engine.EvalProgram(info, store);
+
+foreach (var fact in store.GetFacts(Parser.ParseAtom("path(/a, X)")))
+{
+    Console.WriteLine(fact);
+}
 ```
 
-Optional TOML interop is also a separate package:
+See [`readthedocs/csharp-api.md`](readthedocs/csharp-api.md) for the API map
+and [`examples/`](examples/) for the language examples.
+
+## Requirements
+
+- [.NET SDK 11](https://dotnet.microsoft.com/download/dotnet/11.0) or later.
+- Java 21 only if you want to regenerate the ANTLR parser.
+
+The library targets `net11.0`, uses C# 15 union types where the domain is a
+closed set of alternatives, and has no native runtime dependencies.
+
+## Build from source
 
 ```powershell
-dotnet add package Mangle.Datalog.Toml
+git clone https://github.com/EugeneDevastator/Mangle_Sharp.git
+cd Mangle_Sharp
+dotnet build Mangle.slnx
+dotnet test tests/Mangle.Tests/Mangle.Tests.csproj
 ```
 
-JSON conversion and zstd compression support are part of the core package;
-they need no additional dependencies beyond the base class library and the
-managed zstd port.
+The SDK version is pinned in `global.json` (11.0.100, roll-forward to the latest
+feature band).
 
-## Language and framework
+Run the interactive shell:
 
-The project targets **.NET 11** (`net11.0`) with **C# 15** (`LangVersion=15`,
-the default for `net11.0`). It uses C# 15 union types where the domain has a
-closed set of alternatives — for example `Ast.QueryFact` is a union of `Atom`
-and `TemporalAtom`, so switches over interpreter results are exhaustive. The
-AST itself remains a sealed class hierarchy because its terms carry behavior
-(substitution, hashing, structural equality) that union declarations cannot
-express.
+```powershell
+dotnet run --project src/Mangle.Cli.Mg
+```
 
-The SDK version is pinned in `global.json` (11.0.100, roll-forward to the
-latest feature band).
-
-## Layout
+## Repository layout
 
 ```
 src/Mangle/
   Ast/          Terms, constants, declarations, temporal types, serde, hashing
   Symbols/      Built-in symbols, type expressions, declaration desugaring
   Parse/        Mangle AST visitor over the generated ANTLR parser
-  Interpreter/  Interactive interpreter (define, load, query, pop)
   Parse/Gen/    Generated ANTLR C# parser (do not edit)
+  Interpreter/  Interactive interpreter (define, load, query, pop)
   Packages/     Package extraction and identifier rewriting
   Factstore/    In-memory fact stores, temporal store, interval tree
   Analysis/     Validation, declarations, rewriting, stratification, temporal checks
@@ -58,63 +107,54 @@ src/Mangle/
   Builtin/      Built-in predicates, pattern matching, runtime type checker
   UnionFind/    Unification (terms and type expressions)
   Rewrite/      Stratum rewriting for transforms
-  Engine/       Semi-naive and naive bottom-up evaluation, top-down queries,
-                premise reordering
+  Engine/       Semi-naive and naive evaluation, top-down queries, premise ordering
   Json2Struct/  JSON to Mangle struct conversion
   Provenance/   Proof DAGs, derivation recorder, print/emit helpers
-src/Mangle.Protobuf/  Protocol buffer interop (separate NuGet package)
-src/Mangle.Toml/      TOML interop (separate NuGet package)
-src/Mangle.Cli.Mg/      mg interactive shell
-src/Mangle.Cli.ScInfo/  scinfo console tool
-src/Mangle.Cli.MgWhy/   mgwhy console tool
+src/Mangle.Protobuf/  Protocol buffer adapter (separate NuGet package)
+src/Mangle.Toml/      TOML adapter (separate NuGet package)
+src/Mangle.Cli.Mg/       mg interactive shell
+src/Mangle.Cli.ScInfo/   scinfo console tool
+src/Mangle.Cli.MgWhy/    mgwhy console tool
 tests/Mangle.Tests/
 examples/
 docs/
 readthedocs/
 ```
 
-The port keeps one library assembly and mirrors the Go packages as C#
-namespaces. Types are named after their Go counterparts, with idiomatic C#
-adjustments: errors are exceptions (`MangleException`), multi-return functions
-return tuples/records, and streaming callbacks are `IEnumerable<T>`.
+The port mirrors the Go packages as C# namespaces. Errors are exceptions
+(`MangleException`), multiple return values become tuples/records, and
+streaming callbacks become `IEnumerable<T>`.
 
 ## Status
 
 Ported and covered by tests:
 
-- AST (constants, structured constants, terms, clauses, declarations, temporal
-  bounds/intervals, escaping, FNV-64 hashing compatible with Go).
+- AST: constants, structured constants, terms, clauses, declarations, temporal
+  bounds/intervals, escaping, and FNV-64 hashing compatible with Go.
 - Symbol tables, type expressions, type conformance, and declaration desugaring.
-- Parser: ANTLR grammar reused unchanged; C# target generated from `grammar/Mangle.g4`.
+- Parser: the upstream ANTLR grammar reused unchanged.
 - Packages and identifier rewriting.
 - Fact stores: simple, indexed, multi-indexed, merged, teeing, concurrent;
   temporal store with an AVL interval tree and coalescing.
-- Analysis: declaration checks, wildcard replacement, rule checks (safety,
-  modes, transforms, function arity), equality elimination, premise delaying,
-  stratification, temporal recursion warnings, runtime bounded type inference
-  and bounds conformance checking.
+- Analysis: declaration checks, wildcard replacement, rule checks, equality
+  elimination, premise delaying, stratification, temporal recursion warnings,
+  runtime bounded type inference, and bounds conformance.
 - Functional evaluation: arithmetic, strings, names, lists/maps/structs,
-  time/duration functions, reducers (`collect`, `count`, `sum`, `min`, `max`,
-  `avg`, `collect_to_map`, ...).
+  time/duration functions, and reducers such as `collect`, `count`, `sum`,
+  `min`, `max`, `avg`, and `collect_to_map`.
 - Built-ins: comparisons, string matching, `:match_*`, `:list:member`,
-  interval predicates, runtime type checker.
+  interval predicates, and the runtime type checker.
 - Union-find and type-expression unification.
 - Engine: semi-naive evaluation with delta rules, naive evaluation, let/do
   transforms, aggregation, negation, equality/inequality, external predicate
-  callbacks, fact limits, temporal evaluation, opt-in premise reordering with
-  reported premise orders.
-- Interpreter: interactive define/load/query/pop with checkpoints.
-- SimpleColumn: read/write of the columnar fact file format, raw, gzip, and zstd.
-- JSON to Mangle struct conversion.
-- TOML to Mangle struct conversion in the optional `Mangle.Datalog.Toml` package.
-- Protocol buffer conversion in the optional `Mangle.Datalog.Protobuf` package.
-- Provenance: post-hoc proof search, engine-recorded proofs (including
-  let/do transforms and aggregation), stable content-addressed proof IDs,
-  proof printing, and emission of the provenance fact schema.
-- Console tools `mg` (interactive shell), `scinfo`, and `mgwhy`, including
-  gzip and zstd fact files.
-- Documentation (`docs/`, `readthedocs/`) and all `.mg` examples from the
-  reference repository, plus an example smoke-test suite.
+  callbacks, fact limits, temporal evaluation, and opt-in premise reordering.
+- Interpreter: define/load/query/pop with checkpoints.
+- SimpleColumn: raw, gzip, and zstd fact files.
+- JSON and TOML to Mangle struct conversion.
+- Protocol buffer conversion in the optional adapter.
+- Provenance: post-hoc proof search, engine-recorded proofs, stable
+  content-addressed proof IDs, proof printing, and the provenance fact schema.
+- Console tools `mg`, `scinfo`, and `mgwhy`.
 
 All non-test Go sources have a C# counterpart, and every upstream Go test file
 has been ported to xUnit. The suite currently runs **761 tests, 0 failed,
@@ -122,40 +162,18 @@ has been ported to xUnit. The suite currently runs **761 tests, 0 failed,
 
 Not ported:
 
-- Go benchmarks (`BenchmarkJoin`, temporal/premise benchmarks). They are
+- Go benchmarks (`BenchmarkJoin`, temporal/premise benchmarks). These are
   benchmarks rather than tests and would need a separate BenchmarkDotNet
   harness.
-- The Rust port directory from the reference repository.
+- The Rust port directory from the upstream repository.
 
-## Fidelity notes
+## Native AOT
 
-- Hash values, constant formatting, duration formatting, and escaped string
-  output match the Go implementation; the upstream hash and formatting tests
-  pass against the same expected values.
-- The core port uses `ZstdSharp.Port` for zstd. The core and the JSON/TOML
-  adapters have no reflection-based code paths; protocol buffer reflection
-  lives only in `Mangle.Datalog.Protobuf`.
-- .NET strings cannot hold invalid UTF-8, so Go's "invalid UTF-8" error maps to
-  rejecting unpaired UTF-16 surrogates in `Serde.Escape`/`Unescape`.
-- Byte-string literals store one byte per Latin-1 character, preserving the Go
-  representation while allowing the parser to UTF-8 encode non-ASCII source
-  characters exactly as Go does.
-- `flow_checking.mg` is not analyzed successfully by the reference analyzer
-  either (equality elimination makes a `:match_field` output an already-bound
-  variable); it is excluded from the example smoke test for that reason.
-
-## Examples
-
-The language examples from the reference repository are in `examples/` and
-are copied into the test output; `ExamplesTests` evaluates them, including the
-temporal graph and event-sequence programs.
-
-## Build and test
-
-```powershell
-dotnet build Mangle.slnx
-dotnet test tests/Mangle.Tests/Mangle.Tests.csproj
-```
+The core library and the JSON/TOML adapters are reflection-free and have been
+verified with Native AOT. The only reflection-based code path is the optional
+`Mangle.Datalog.Protobuf` adapter; if you use it with Native AOT, keep the
+protobuf message types statically referenced and check trim warnings for your
+own descriptors.
 
 ## Packaging and release automation
 
@@ -168,22 +186,17 @@ dotnet pack src/Mangle.Toml/Mangle.Toml.csproj -c Release -o artifacts
 This produces `Mangle.Datalog.<version>.nupkg`,
 `Mangle.Datalog.Protobuf.<version>.nupkg`, and
 `Mangle.Datalog.Toml.<version>.nupkg`, each with a symbol package
-(`.snupkg`), README, license, and XML docs. The core package declares
-Antlr4.Runtime.Standard and ZstdSharp.Port; the protobuf package additionally
-declares Google.Protobuf; the TOML package declares Tommy. Both adapters depend
-on `Mangle.Datalog`.
+(`.snupkg`), README, license, third-party notices, and XML docs.
 
 GitHub Actions workflows:
 
-- `.github/workflows/ci.yml` — restore, build, test, and pack on every push
-  and pull request.
-- `.github/workflows/publish.yml` — publishes to NuGet.org on a `v*` tag (for
-  example `v1.0.1`) or via manual dispatch with a version. It also attaches the
-  packages to a GitHub release. Publishing uses NuGet.org trusted publishing
-  (OIDC), so configure a trusted publishing policy for this repository with
-  workflow file `publish.yml` and environment `production`, and add the
-  repository secret **`NUGET_USER`** containing your nuget.org profile name
-  (not your email address).
+- [`ci.yml`](.github/workflows/ci.yml) restores, builds, tests, and packs on
+  every push and pull request.
+- [`publish.yml`](.github/workflows/publish.yml) publishes to NuGet.org on a
+  `v*` tag or via manual dispatch and creates a GitHub release. Publishing uses
+  NuGet.org trusted publishing (OIDC), with workflow file `publish.yml` and
+  environment `production`; the repository secret `NUGET_USER` holds the
+  NuGet.org profile name.
 
 ## Regenerating the parser
 
@@ -197,7 +210,10 @@ Requirements: Java 21. The script downloads
 The script regenerates `src/Mangle/Parse/Gen` and adds the C# namespace prefix
 that the ANTLR C# target does not emit for this grammar.
 
-## License
+## Upstream and license
 
-Ported code is derived from the Apache-2.0 licensed Mangle project; see
-`LICENSE`.
+The reference implementation is
+[`TauCeti/mangle-go`](https://codeberg.org/TauCeti/mangle-go). Ported code is
+derived from the Apache-2.0 licensed Mangle project; see [`LICENSE`](LICENSE).
+Third-party dependency notices are in
+[`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
