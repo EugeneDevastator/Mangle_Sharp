@@ -8,6 +8,21 @@
 - [Skill](ai/skills/mangle-datalog/SKILL.md): install and usage instructions for OpenCode and other agents.
 - [Capability manifest](ai/manifest.json): machine-readable packages, entry points, and pitfalls.
 
+## Learn Mangle
+
+- [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
+- [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
+- [Basic types and syntax](https://mangle.readthedocs.io/en/latest/basictypes.html)
+- [Constructed types](https://mangle.readthedocs.io/en/latest/constructedtypes.html)
+- [Type expressions](https://mangle.readthedocs.io/en/latest/typeexpressions.html)
+- [Declarations and bounds](https://mangle.readthedocs.io/en/latest/declarations.html)
+- [Aggregation](https://mangle.readthedocs.io/en/latest/aggregation.html)
+- [Temporal reasoning](https://mangle.readthedocs.io/en/latest/temporal.html)
+- [Provenance](https://mangle.readthedocs.io/en/latest/provenance.html)
+- [Upstream Go examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+- [Google Mangle repository](https://github.com/google/mangle)
+- [Local examples](examples/)
+
 ## Packages
 
 - [Mangle.Datalog](https://www.nuget.org/packages/Mangle.Datalog): core parser, analyzer, engine, fact stores, provenance, JSON, and zstd support.

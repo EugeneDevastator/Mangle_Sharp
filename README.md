@@ -8,8 +8,8 @@
 [![NuGet](https://img.shields.io/nuget/v/Mangle.Datalog.svg)](https://www.nuget.org/packages/Mangle.Datalog)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 
-A C# 15 / .NET 11 port of [Google's Mangle](https://codeberg.org/TauCeti/mangle-go),
-a Datalog extension for deductive database programming.
+A C# 15 / .NET 11 port of [Mangle](https://codeberg.org/TauCeti/mangle-go),
+a Datalog extension originally released by Google.
 
 Mangle combines Datalog rules with structured constants, type bounds,
 aggregation, temporal reasoning, and provenance. This repository contains the
@@ -46,6 +46,29 @@ compiled, packed, or shipped in any NuGet package.
 - [Capability manifest](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/ai/manifest.json)
 - [`llms.txt`](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/llms.txt)
 
+## Learn Datalog and Mangle
+
+Datalog is a declarative logic-programming language for deductive databases:
+you state facts and rules, and the engine derives new facts. Mangle extends
+Datalog with structured values, type bounds and inference, aggregation,
+function calls, temporal reasoning, and provenance.
+
+- [Mangle documentation](https://mangle.readthedocs.io/en/latest/)
+- [Getting to know Datalog](https://mangle.readthedocs.io/en/latest/datalog.html)
+- [Basic types and syntax](https://mangle.readthedocs.io/en/latest/basictypes.html)
+- [Constructed types: lists, maps, structs](https://mangle.readthedocs.io/en/latest/constructedtypes.html)
+- [Type expressions](https://mangle.readthedocs.io/en/latest/typeexpressions.html)
+- [Declarations and bounds](https://mangle.readthedocs.io/en/latest/declarations.html)
+- [Aggregation](https://mangle.readthedocs.io/en/latest/aggregation.html)
+- [Temporal reasoning](https://mangle.readthedocs.io/en/latest/temporal.html)
+- [Provenance](https://mangle.readthedocs.io/en/latest/provenance.html)
+- [Upstream Go examples](https://codeberg.org/TauCeti/mangle-go/src/branch/main/examples)
+- [Google Mangle repository](https://github.com/google/mangle)
+
+The repository carries local copies of the upstream language docs and examples:
+[`readthedocs/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/readthedocs)
+and [`examples/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/examples).
+
 ## Quick start
 
 ```csharp
@@ -72,8 +95,8 @@ foreach (var fact in store.GetFacts(Parser.ParseAtom("path(/a, X)")))
 }
 ```
 
-See [`readthedocs/csharp-api.md`](readthedocs/csharp-api.md) for the API map
-and [`examples/`](examples/) for the language examples.
+See [`readthedocs/csharp-api.md`](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/readthedocs/csharp-api.md) for the API map
+and [`examples/`](https://github.com/EugeneDevastator/Mangle_Sharp/tree/master/examples) for the language examples.
 
 ## Requirements
 
@@ -200,9 +223,9 @@ This produces `Mangle.Datalog.<version>.nupkg`,
 
 GitHub Actions workflows:
 
-- [`ci.yml`](.github/workflows/ci.yml) restores, builds, tests, and packs on
+- [`ci.yml`](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/.github/workflows/ci.yml) restores, builds, tests, and packs on
   every push and pull request.
-- [`publish.yml`](.github/workflows/publish.yml) publishes to NuGet.org on a
+- [`publish.yml`](https://github.com/EugeneDevastator/Mangle_Sharp/blob/master/.github/workflows/publish.yml) publishes to NuGet.org on a
   `v*` tag or via manual dispatch and creates a GitHub release. Publishing uses
   NuGet.org trusted publishing (OIDC), with workflow file `publish.yml` and
   environment `production`; the repository secret `NUGET_USER` holds the
