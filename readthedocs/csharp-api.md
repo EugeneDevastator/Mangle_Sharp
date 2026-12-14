@@ -3,7 +3,7 @@
 This is a C# 15 port targeting .NET 11. Install the package with:
 
 ```powershell
-dotnet add package Manglecs
+dotnet add package Mangle.Datalog
 ```
 
 The port keeps the Go package structure as C# namespaces. This page maps the

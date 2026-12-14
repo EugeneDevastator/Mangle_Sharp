@@ -9,7 +9,7 @@
 ## Installing from NuGet
 
 ```powershell
-dotnet add package Manglecs
+dotnet add package Mangle.Datalog
 ```
 
 ## Building from source

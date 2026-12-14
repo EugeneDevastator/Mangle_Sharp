@@ -7,10 +7,10 @@ the Go repository in `../mangle_GO`.
 ## Install
 
 ```powershell
-dotnet add package Manglecs
+dotnet add package Mangle.Datalog
 ```
 
-The package targets .NET 11 and is published as **Manglecs** on NuGet.org.
+The package targets .NET 11 and is published as **Mangle.Datalog** on NuGet.org.
 
 ## Language and framework
 
@@ -141,8 +141,8 @@ dotnet test tests/Mangle.Tests/Mangle.Tests.csproj
 dotnet pack src/Mangle/Mangle.csproj -c Release -o artifacts
 ```
 
-This produces `Manglecs.<version>.nupkg` and a symbol package
-(`Manglecs.<version>.snupkg`) with the README, license, XML docs, and the
+This produces `Mangle.Datalog.<version>.nupkg` and a symbol package
+(`Mangle.Datalog.<version>.snupkg`) with the README, license, XML docs, and the
 Antlr/Google.Protobuf/ZstdSharp dependencies declared.
 
 GitHub Actions workflows:
