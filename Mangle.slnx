@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mangle.Cli.Mg/Mangle.Cli.Mg.csproj" />
+    <Project Path="src/Mangle.Cli.MgWhy/Mangle.Cli.MgWhy.csproj" />
+    <Project Path="src/Mangle.Cli.ScInfo/Mangle.Cli.ScInfo.csproj" />
+    <Project Path="src/Mangle/Mangle.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mangle.Tests/Mangle.Tests.csproj" />
+  </Folder>
+</Solution>

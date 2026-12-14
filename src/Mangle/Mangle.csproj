@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <NoWarn>CS3021;CS8600;CS8601;CS8602;CS8603;CS8618;CS8625;CS0162;CS0219;CS1591;CS419</NoWarn>
+
+    <!-- NuGet package metadata -->
+    <PackageId>Manglecs</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>DaveAstator</Authors>
+    <Description>Mangle Datalog for .NET: a deductive database and logic programming library with structured values, type bounds, aggregation, temporal reasoning, and provenance. C# 15 port of the Mangle reference implementation.</Description>
+    <PackageTags>datalog;mangle;deductive-database;logic-programming;provenance;temporal</PackageTags>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <RepositoryUrl>https://github.com/DaveAstator/Manglecs</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/DaveAstator/Manglecs</PackageProjectUrl>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)..\..\artifacts</PackageOutputPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
+    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+    <PackageReference Include="ZstdSharp.Port" Version="0.9.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

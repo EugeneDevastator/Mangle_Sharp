@@ -1,0 +1,356 @@
+# Getting to know Datalog
+
+Mangle is based on Datalog. Datalog is a minimal formal language
+that lets us talk about databases and queries. In order to learn Mangle,
+it's helpful to learn Datalog first.
+
+Fortunately, Datalog is easy to learn and has very few concepts.
+In this section, we introduce these concepts using an example:
+a database of volunteers and their skills.
+Take a look at this table:
+
+| ID | Name | Skill |
+|----|------|-------|
+| 1 | Aisha Salehi| Teaching |
+| 2 | Xin Watson  | Workshop Facilitation |
+| 3 | Alyssa P. Hacker  | Software Development |
+
+The Datalog view of a table is that it is an enumeration of
+facts. A fact is an expression like
+`volunteer(1, "Aisha Salehi", /teaching)` which describes
+the data in a row. The name of the table
+becomes a predicate, and the data in every column becomes an
+argument. As we will see, formal notation (syntax) enables us to
+do precise reasoning with rules. This approach has its roots in
+mathematical logic.
+
+We can write a Datalog program that generates facts:
+
+```
+volunteer(1, "Aisha Salehi", /teaching).
+volunteer(2, "Xin Watson", /workshop_facilitation).
+volunteer(3, "Alyssa P. Hacker", /software_development).
+```
+
+The statements above are the simplest form of Datalog rules. They are called
+facts, as they don't have any premises and just state what is true.
+Normally, a database is not defined within a program, but exists outside
+the program. This is just an example to get familiar.
+
+## Atoms and Matching
+
+A rule describes how to obtain new facts from existing ones. Before we look
+at rules that have premises, we need to understand matching.
+
+Predicates can also be applied to variables like `X` or `Name`. Variables act
+as placeholders for data. When the arguments of a predicate can contain
+variables in addition to constants, we call the expression an *atom*.
+Every fact is an atom, but there are atoms that are not facts (because they
+contain at least one variable).
+
+A fact *matches* an atom when there is a way to assign values to the
+atom's variables that make the atom and the fact equal.
+
+For example, the fact `volunteer(3, "Alyssa P. Hacker", /software_development)`
+matches the atom `volunteer(3, Name, Skill)` because we can set
+`Name` to `"Alyssa P. Hacker"` and `Skill` to `/software_development` to
+make the fact and atom equal.
+The other facts above do not match, since the first position (which
+would be the ID column in the table) has a different value. It is often useful
+to pick descriptive variables names and use them like column names. When
+the name is not needed (we want to match any value), we can use `_`.
+
+Now we can define a proper rule. Let's find everyone who has the `/teaching`
+skill:
+
+```
+teacher(ID, Name) ⟸ volunteer(ID, Name, /teaching).
+```
+
+(Mangle Datalog also supports the older notation `:-` instead of `⟸`.)
+
+This rule involves variables `ID` and `Name`. Note that they appear both
+on the left-hand side (the *head*) as well as the right-hand side (the *body*)
+of the `⟸`.
+
+Conceptually, we can imagine that a Datalog engine will try out all
+possible combinations of values that produce a match for all atoms in the
+body. When this is successful, the engine uses the variable assignment to
+create a new fact from the head. In reality, there are faster ways to find
+all matches.
+
+:::{admonition} Click to see SQL translation
+:class: dropdown
+Here is how the `teacher` rule looks like in SQL:
+```sql
+CREATE TABLE teacher AS
+SELECT ID, Name
+FROM volunteer
+WHERE Role = '/teaching';
+```
+:::
+
+Rules are connected to databases in several ways:
+
+- each atom in a rule body is like a simple database query
+- the rule as a whole is also a (more complex) database query
+- since rules come with predicate names, they also *define* a new
+table of results (say, a new `teacher` table in the example above)
+which can be queried again.
+
+Using rules to infer new facts from existing ones is called deduction in
+logic. For this reason, Datalog systems are often called deductive database
+systems.
+
+## Multiple atoms and multiple rules
+
+We will now briefly see how to combine queries.
+Iit is likely that a volunteer has more than one skill. Let's expand the
+example:
+
+| ID | Name | Skills |
+|----|------|-------|
+| 1 | Aisha Salehi| Teaching, Workshop Facilitation |
+| 2 | Xin Watson  | Workshop Facilitation |
+| 3 | Alyssa P. Hacker  | Software Development, Workshop Facilitation |
+
+We could turn each row into multiple facts by duplicating values:
+
+```
+volunteer(1, "Aisha Salehi", /teaching).
+volunteer(1, "Aisha Salehi", /workshop_facilitation).
+volunteer(2, "Xin Watson", /workshop_facilitation).
+volunteer(3, "Alyssa P. Hacker", /software_development).
+volunteer(3, "Alyssa P. Hacker", /workshop_facilitation).
+```
+
+Now, suppose we are organizing a coding workshop. We already have a
+facilitator but are looking for a teachers and software developers.
+
+We can simply write two rules, and the resulting table will be the union
+of all facts that are generated by each one.
+
+```
+coding_workshop_candidate(ID, Name, /teaching) ⟸
+    volunteer(ID, Name, /teaching).
+coding_workshop_candidate(ID, Name, /software_development) ⟸
+    volunteer(ID, Name, /software_development).
+```
+
+:::{admonition} Click to see SQL translation
+:class: dropdown
+Here is how the `coding_workshop_candidate` rules look like in SQL:
+```sql
+CREATE TABLE coding_workshop_candidate AS
+SELECT ID, Name, Role
+FROM volunteer
+WHERE Role = '/teaching'
+UNION
+SELECT ID, Name, Role
+FROM volunteer
+WHERE Role = '/software_development';
+```
+:::
+
+If instead, we want a single person who knows both, teaching and
+software development, we use multiple atoms in the body, separated
+by a comma:
+
+```
+teacher_and_coder(ID, Name) ⟸
+    volunteer(ID, Name, /teaching),
+    volunteer(ID, Name, /software_development).
+```
+
+In our current data set, the result will be empty. This rule is an
+example of a database join: the body states that two rows have the
+same ID and Name fields.
+
+:::{admonition} Click to see SQL translation
+:class: dropdown
+Here is how the `teacher_and_coder` rule looks like in SQL:
+```sql
+CREATE TABLE teacher_and_coder AS
+SELECT DISTINCT v1.ID, v1.Name
+FROM volunteer AS v1
+JOIN volunteer AS v2 ON v1.ID = v2.ID AND v1.Name = v2.Name
+WHERE
+    v1.Role = '/teaching'
+    AND v2.Role = '/software_development';
+```
+:::
+
+## Recursive rules
+
+Rules can be recursive: when defining a relation using rules, it is
+permitted to refer to the relation that is being defined.
+
+Check out the following facts:
+
+```
+knows("Aisha", "Xin").
+knows("Xin", "Alyssa").
+knows("Alyssa", "Selin").
+```
+
+We can write a recursive rule that follows the chain of acquaintances.
+
+```
+reachable(X, Y) ⟸ knows(X, Y).
+reachable(X, Z) ⟸ knows(X, Y), reachable(Y, Z).
+```
+
+The first rule says that `reachable` contains all rows of `knows` table.
+Conceptually, the second rule says that whenever an entry in the
+`knows` table can be connected to one in the `reachable` table, then we
+should add add a new entry. When all such entries are added, we know
+who can reach whom. This is called a fixed point.
+
+:::{admonition} Click to see SQL translation
+:class: dropdown
+Here is how the `reachable` rules look like in SQL:
+```sql
+CREATE TABLE reachable AS
+WITH RECURSIVE reachable_cte (StartPerson, EndPerson) AS (
+    -- Base Case
+    SELECT Person1, Person2
+    FROM knows
+
+    UNION ALL
+
+    -- Recursive Step
+    SELECT
+        r.StartPerson,
+        k.Person2
+    FROM
+        reachable_cte AS r
+    JOIN
+        knows AS k ON r.EndPerson = k.Person1
+)
+SELECT DISTINCT StartPerson, EndPerson
+FROM reachable_cte;
+```
+:::
+
+## Order of premises
+
+A rule body is conceptually a conjunction: the order of the premises does
+not change what the rule computes. Some premises, however, cannot be decided
+until the values of their variables are known. A comparison against an
+unbound variable — for instance `Person1 < Person2` — has no answer yet.
+
+Mangle resolves this as follows:
+
+* Equalities (`=`) and inequalities (`!=`) bind and filter, and are
+  automatically postponed until their variables have values, so their
+  position in the body does not matter.
+* Negated premises are postponed in the same way.
+* Other comparison predicates (such as `<` and `:float:lt`) require their
+  input arguments to be bound by an *earlier* premise; the analysis rejects
+  a rule where this is not the case, with a hint to move the subgoal to the
+  right. This makes their evaluation predictable and lets the implementation
+  use them for efficient filtering.
+
+For example, both orderings of the following rule are accepted and compute
+the same result:
+
+```
+sibling(Person1, Person2) ⟸ parent(P, Person1), parent(P, Person2),
+    Person1 != Person2.
+```
+
+### Letting the engine choose the order
+
+Apart from this, the engine evaluates the premises in the order written.
+The order does not change the result, but it can change the time a rule
+takes by a large factor. In the following rule, the first two premises share
+no variable, so the engine first builds every pair of `a` and `b` facts, and
+only then keeps the pairs that `link` relates:
+
+```
+r(X, Y) ⟸ a(X), b(Y), link(X, Y).
+```
+
+Written as `a(X), link(X, Y), b(Y)`, the rule computes the same facts without
+building the pairs. When evaluating from Go, the option
+`engine.WithPremiseReordering()` lets the engine choose an order that avoids
+such cross products. It keeps the written order, except that:
+
+* a positive atom that shares a variable with what is bound already goes
+  before one that does not, so that no cross product is built when it can be
+  avoided;
+* an inequality is evaluated as soon as its variables have values, and an
+  equality without a function application as soon as one side has a value.
+
+The engine does not know how many facts a relation has, so the order it
+chooses is not always faster. If `b` above has no facts, the written order
+stops at `b` at once, while the reordered one first joins every `a` with
+`link`. A constant in a premise, as in `huge(/k, Y)`, does not move it
+either: whether it selects few facts or many depends on the data.
+
+A premise that can fail at run time never moves ahead of a premise written
+before it: a comparison such as `X < 10` fails on a value that is not a
+number, and a function application can fail too. So reordering never makes an
+evaluation fail that succeeds as written, and when both succeed, they derive
+the same facts. The other way round is possible: a premise moved ahead can
+remove the row that a comparison would fail on, so that an evaluation that
+fails as written succeeds. Nor does a negation, or an atom whose variables
+are all bound, move ahead: each looks up facts for every row, and in a store
+without indexes, moving such a lookup to where there are more rows can cost
+far more than the rows it removes save. To filter early with a negation,
+write it early.
+
+Rules with temporal, external, deferred or moded predicates are evaluated as
+written, and proofs show every rule as written. Where you know better than
+the engine, declare a predicate with `descr [no_reorder()]`: every rule with
+a premise over it is evaluated as written. An aggregation that
+depends on the order of its rows, such as `fn:collect`, reads them from the
+store in an order that is not specified, with or without reordering.
+
+`Stats.PremiseOrders` lists every rule evaluated in a different order, as
+written and as evaluated, and `engine.ReorderPremises` gives the order the
+engine would choose for a single rule.
+
+## The Safety Condition
+
+To recap, the general form of a rule is that it can have two forms:
+
+* either a fact, followed by a dot. Such a rule has an empty body.
+* or a head expression, followed by `⟸` (or the older notation, `:-`),
+followed by a body, and a dot. The body can consist of multiple atoms.
+
+The use of variables is subject to a condition: all variables that
+appear in the head must also appear in the body. This condition (which we
+the safety condition) ensures that a rule is defined: there is an
+effective way to find the facts described in the head and that the overall
+process terminates.
+
+One consequence is that a rule without a body cannot use any variables.
+
+The safety condition is what justifies our conceptual approach of finding
+the values to match the rule body. If there were unused variables in the rule
+head, then finding values to mach the body would not be enough to produce a
+fact; one would also have to invent arbitrary values for the head variables.
+The safety condition ensures that the rules fully determine what gets
+computed.
+
+## Naive evaluation
+
+An introduction to Datalog is not complete without a description of the
+evaluation algorithm. It is very simple:
+
+1. Start with a set of facts (the extensional database, possibly empty)
+2. Repeat until no new fact is added:
+  * for every rule
+    * use the set of facts to match every atom `p(...)` in the body
+    * if successful, add a new fact to the set of facts.
+
+In computer science, this is known as fixed-point computation. We will not
+prove termination here but only mention that due to the safety condition
+every rule is constrained in what new facts it can produce.
+
+Naive evaluation is very inefficient because it computes the same information
+over and over again. It is useful to specify what the meaning of a Datalog
+program is, even in the presence of recursive rules. No matter how
+sophisticated a Datalog implementation may be, it has to produce the same
+result.

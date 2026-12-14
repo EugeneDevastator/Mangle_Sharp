@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);xUnit2013</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Mangle\Mangle.csproj" />
+    <ProjectReference Include="..\..\src\Mangle.Cli.ScInfo\Mangle.Cli.ScInfo.csproj" />
+    <ProjectReference Include="..\..\src\Mangle.Cli.MgWhy\Mangle.Cli.MgWhy.csproj" />
+    <ProjectReference Include="..\..\src\Mangle.Cli.Mg\Mangle.Cli.Mg.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\examples\*.mg" Link="examples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
